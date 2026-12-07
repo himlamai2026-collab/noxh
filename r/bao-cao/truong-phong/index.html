@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta property="og:title" content="Báo cáo cả phòng"><meta property="og:description" content="Link riêng, không chuyển cho người khác">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta property="og:title" content="Báo cáo cả phòng"><meta property="og:description" content="Link riêng, không chuyển cho người khác">
 <title>Báo cáo cả phòng</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
 <style>
@@ -70,7 +70,8 @@ td .av{display:flex;margin:0 0 3px}
 <main class="app sep" id="app"></main>
 <script>{
 const VAI='sep',API='https://script.google.com/macros/s/AKfycbzB7PeoTQHMenyjw5TMEWH1vu97B6Y97KNlUHlviNaLZr9RwvV-RQf40xog__S9FPnu/exec';
-let KEY=location.hash.slice(1);if(!KEY)try{KEY=localStorage.getItem('bc-'+VAI)||''}catch{}
+// mã nhân viên nằm ở ?m= (link cũ ở #): phần sau # có thể bị ứng dụng chat bỏ qua nên 13 link bị coi là một. Không có mã thì không đoán theo lần mở trước.
+let KEY=new URLSearchParams(location.search).get('m')||location.hash.slice(1);if(!KEY&&VAI==='sep')try{KEY=localStorage.getItem('bc-'+VAI)||''}catch{}
 addEventListener('hashchange',()=>location.reload());
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const CH=[
@@ -192,7 +193,7 @@ nhac:()=>{S={m:'chu',t:'Tin nhắc cả nhóm',x:`Các bạn chưa gửi báo c�
 tong:()=>{S={m:'chu',t:'Báo cáo gửi cấp trên',x:TIN}},
 tongcu:b=>{S={m:'chu',t:'Báo cáo gửi cấp trên',x:LS[b.dataset.i].t}},
 link:()=>{S={m:'link',k:{nv:''}};bao=''},hoilink:b=>{S.x=b.dataset.i},
-cheplink:async b=>{const n=N.find(x=>x.ten===b.dataset.i);S.x='';S.l='';try{await navigator.clipboard.writeText(`${n.ten} ơi, đây là link báo cáo khách của riêng bạn, đừng chuyển cho ai nhé. Mỗi ngày bấm gửi trước 17:00.\n${new URL('../nhan-vien/#'+n.ma,location.href)}`);S.c=n.ten}catch{S={m:'chu',t:'Link của '+n.ten,x:String(new URL('../nhan-vien/#'+n.ma,location.href))}}},
+cheplink:async b=>{const n=N.find(x=>x.ten===b.dataset.i);S.x='';S.l='';try{await navigator.clipboard.writeText(`${n.ten} ơi, đây là link báo cáo khách của riêng bạn, đừng chuyển cho ai nhé. Mỗi ngày bấm gửi trước 17:00.\n${new URL('../nhan-vien/?m='+n.ma,location.href)}`);S.c=n.ten}catch{S={m:'chu',t:'Link của '+n.ten,x:String(new URL('../nhan-vien/?m='+n.ma,location.href))}}},
 doilink:async b=>{const t=b.dataset.i;if(await luu({v:'doilink',ten:t})){bao=`Đã đổi link của ${t}. Chép link mới gửi lại bạn ấy.`;S={m:'link',k:{nv:''}}}},
 themnv:async()=>{const t=S.k.nv.replace(/\s+/g,' ').trim();if(await luu({v:'themnv',ten:t})){bao=`Đã thêm ${t}. Chép link gửi bạn ấy.`;S={m:'link',k:{nv:''}}}},
 laylai:async b=>{const k=X.find(x=>x.id===b.dataset.i);if(await luu({v:'laylai',id:k.id})){bao=`Đã lấy lại ${k.ten}, về sổ của ${k.nv}.`;S={m:'sep'}}},
