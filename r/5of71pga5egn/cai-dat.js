@@ -9,7 +9,8 @@
     duAn: {
       'pho-hien': {
         ten: 'Happy Home Phố Hiến', tinh: 'Hưng Yên', mauDon: '01-don-pho-hien',
-        kinhGuiDon: 'Công ty Cổ phần Vinhomes',                       // ⚠️ theo bản đơn công ty phát cho Phố Hiến (in sẵn); pháp nhân CĐT chưa xác minh — hỏi văn phòng
+        tepRieng: { '03-xa-noi-lam': '03-xa-noi-lam-pho-hien' },        // bộ biểu mẫu Phố Hiến phòng phát 07/12/2026; Tràng Cát giữ bản cũ
+        kinhGuiDon: 'Công ty Cổ phần Vinhomes',                       // ✅ in sẵn trên đơn của bộ biểu mẫu Phố Hiến phòng phát 07/12/2026
         kinhGuiMau02: 'Chi nhánh Văn phòng Đăng ký đất đai số 8',       // ✅ ông chủ chốt 01/10/2026; khớp QĐ 559/QĐ-UBND Hưng Yên 15/02/2026 (chi nhánh số 8 phụ trách phường Phố Hiến, Sơn Nam, Hồng Châu, xã Tân Hưng)
         /* Cột "Xin ở đâu" trên bản kê, ghi đè bảng noiXin chung cho riêng dự án này. */
         noiXin: { '03-mau-02': 'Chi nhánh Văn phòng Đăng ký đất đai số 8 — số 70 An Vũ, phường Phố Hiến (⚠️ địa chỉ tra web 01/10/2026, chưa gọi xác nhận)',

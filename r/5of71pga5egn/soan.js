@@ -55,6 +55,9 @@
     return ds;
   }
 
+  /* Tệp mẫu thật của một tờ: dự án có bản riêng (cfg.tepRieng) thì dùng bản đó; to.mau giữ nguyên để luật chọn tờ không đổi. */
+  function tepMau(k, to) { var r = CAI_DAT.duAn[k.duAn].tepRieng; return (r && r[to.mau]) || to.mau; }
+
   /* ---- sàng ---- */
   function sang(k) {
     var loi = [], cfg = CAI_DAT.duAn[k.duAn], dd = k.nguoiDungDon || {};
@@ -180,7 +183,7 @@
     return Promise.resolve().then(function () {
       var zip = new lib.JSZip(), ds = chonTo(k);
       ds.forEach(function (to) {
-        var b64 = lib.MAU.B64[to.mau]; if (!b64) throw new Error('chưa có mẫu ' + to.mau + ' trong mau.js');
+        var tep = tepMau(k, to), b64 = lib.MAU.B64[tep]; if (!b64) throw new Error('chưa có mẫu ' + tep + ' trong mau.js');
         var d = duLieuTo(k, to);
         var doc = new lib.Docxtemplater(new lib.PizZip(giaiMa64(b64)), { paragraphLoop: true, linebreaks: true,
           nullGetter: function (part) { throw new Error('thiếu thẻ ' + part.value + ' ở ' + to.mau); } });
@@ -192,5 +195,5 @@
     });
   }
 
-  return { chonTo: chonTo, sang: sang, duLieuTo: duLieuTo, tenZip: tenZip, soTien: soTien, khongDau: khongDau, homNay: homNay, CHON: CHON, TRONG: TRONG, soan: soan, giaiMa64: giaiMa64, banKe: banKe };
+  return { chonTo: chonTo, tepMau: tepMau, sang: sang, duLieuTo: duLieuTo, tenZip: tenZip, soTien: soTien, khongDau: khongDau, homNay: homNay, CHON: CHON, TRONG: TRONG, soan: soan, giaiMa64: giaiMa64, banKe: banKe };
 });
