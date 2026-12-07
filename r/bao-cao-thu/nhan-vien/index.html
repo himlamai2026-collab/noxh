@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta property="og:title" content="Báo cáo khách hằng ngày"><meta property="og:description" content="Bản test cho nhân viên">
+<title>Báo cáo khách hằng ngày</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+/* VOICE công cụ hằng ngày cho người ngại công nghệ
+   IDEA cuốn sổ khách trong điện thoại, mỗi màn một việc
+   PICTURE chính là app: trái nhân viên bấm, phải số của trưởng phòng nhảy theo
+   COLOUR trắng, mực, xanh ngọc đậm; vàng cho việc phải làm, đỏ cho trùng căn
+   TYPE Be Vietnam Pro, chữ to
+   LAYOUT laptop hai cột; điện thoại một cột, hai nút chuyển vai */
+:root{color-scheme:light dark;--bg:light-dark(#dfe9e6,#0b1513);--sf:light-dark(#fff,#13201d);--ink:light-dark(#10201c,#eef6f3);--mut:light-dark(#4b5f59,#a5bab3);--ln:light-dark(#c9d6d2,#2c3f3a);--go:#08695a;--soft:light-dark(#e3f3ee,#1b332d);--yl:light-dark(#ffe27a,#5d4a08);--rd:light-dark(#b3201c,#ff9b94);--rdb:light-dark(#ffe6e4,#3d1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #e8a500;outline-offset:2px}
+.note{max-width:1180px;margin:0 auto;padding:12px 16px;font-size:15px;color:var(--mut)}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 12px}
+.sw button{min-height:48px;border:2px solid var(--go);border-radius:12px;background:var(--sf);font-weight:600}
+.sw button[aria-pressed=true]{background:var(--go);color:#fff}
+.two{max-width:1180px;margin:0 auto}
+.app{background:var(--sf);min-height:85vh;display:flex;flex-direction:column}
+@media(max-width:899px){.two[data-v=nv] #sep,.two[data-v=sep] #nv{display:none}}
+@media(min-width:900px){.sw{display:none}.two{display:grid;grid-template-columns:410px minmax(0,1fr);gap:24px;padding:0 16px 32px;align-items:start}.two[data-v] .app{display:flex;border-radius:20px;overflow:clip}}
+.hd{background:var(--go);color:#fff;padding:16px}
+.hd h1{margin:0;font-size:25px;line-height:1.2;font-weight:800}
+.hd p{margin:4px 0 0}
+.bk{background:none;border:0;color:#fff;font-weight:600;padding:0;min-height:44px}
+.bd{padding:16px;display:grid;gap:14px;align-content:start;flex:1}
+h2{font-size:19px;margin:8px 0 0;line-height:1.3}
+.big{width:100%;min-height:60px;border:0;border-radius:14px;background:var(--go);color:#fff;font-size:19px;font-weight:800;padding:10px}
+.big.y{background:#ffd23e;color:#241c00}
+.big.l{background:var(--soft);color:var(--ink);font-size:17px;font-weight:600;min-height:52px}
+.ft{position:sticky;bottom:0;background:var(--sf);border-top:1px solid var(--ln);padding:12px 16px}
+.ls{display:grid;gap:10px}
+.kh{display:block;width:100%;text-align:left;background:var(--sf);border:1.5px solid var(--ln);border-radius:14px;padding:12px 14px}
+.kh b{font-size:18px}.kh span{display:block;color:var(--mut);font-size:15px}
+.kh .tg{display:inline-block;background:var(--soft);color:var(--ink);border-radius:8px;padding:2px 10px;font-weight:600;margin:4px 0}
+.tg.n{background:var(--yl)}
+label{font-weight:600;display:block}
+input{width:100%;min-height:54px;border:2px solid var(--ln);border-radius:12px;background:var(--sf);padding:8px 14px;font-size:18px;margin-top:6px}
+.op{display:grid;gap:8px}
+.op button{text-align:left;min-height:56px;border:2px solid var(--ln);border-radius:12px;background:var(--sf);padding:8px 14px}
+.op small{display:block;color:var(--mut);font-size:14px}
+.cp{display:flex;flex-wrap:wrap;gap:8px}
+.cp button{min-height:46px;border:2px solid var(--ln);border-radius:23px;background:var(--sf);padding:6px 16px}
+.op button[aria-pressed=true],.cp button[aria-pressed=true]{border-color:var(--go);background:var(--soft);font-weight:600}
+.er{background:var(--rdb);color:var(--rd);border-radius:12px;padding:12px 14px;font-weight:600}
+.ok{background:var(--soft);border-radius:12px;padding:12px 14px}
+.wait{background:var(--yl);border-radius:12px;padding:14px}
+.wait p{margin:2px 0 10px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:9px 2px;min-height:52px}
+.rw b{font-size:25px;font-weight:800}
+.rw small{display:block;color:var(--mut);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 7px;border-bottom:1px solid var(--ln);text-align:right;vertical-align:bottom;line-height:1.25}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}
+td button{background:none;border:0;padding:0;min-height:36px;text-decoration:underline;font-weight:600}
+tr.t td{font-weight:800}
+.tx{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:14px;margin:0;font:inherit;user-select:text;overflow-wrap:anywhere}
+.two[data-v] .app{display:none}.two[data-v=nv] #nv,.two[data-v=sep] #sep{display:flex}.two[data-v=nv]{max-width:560px;display:block;padding:0}.two[data-v=sep]{max-width:860px;display:block;padding:0}.ban button{opacity:.6}
+</style></head><body>
+<p class="note">Bản test: nhập khách giả thôi, đừng nhập khách thật và mã căn thật.</p>
+<main class="two" data-v="nv" id="two"><section class="app" id="nv" aria-label="Máy nhân viên"></section><section class="app" id="sep" aria-label="Máy trưởng phòng"></section></main>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CH=[
+['Đang tư vấn','Mới hỏi, chưa làm giấy tờ'],
+['Đang kê khai hồ sơ','Mình đang hướng dẫn khách điền mẫu'],
+['Hồ sơ 50 – 70%','Có quá nửa giấy, còn thiếu vài tờ'],
+['Hồ sơ 90%','Gần đủ, chỉ thiếu 1 tờ'],
+['Hồ sơ đủ 100%','Đủ hết giấy'],
+['Đã duyệt, up agent','Căn đã khớp'],
+['Đã ký HĐMB','Xong'],
+['Khách dừng','Không mua nữa, không liên lạc được']];
+const NG=['Tư vấn','Kê khai','50–70%','90%','100%','Up agent','Ký HĐ'];
+const G=['Đơn đăng ký mua','Mẫu 01 đối tượng','Mẫu 02 chưa có nhà','Mẫu 03 nhà dưới 15m²','Mẫu 01a thu nhập','Mẫu 05 lao động tự do','Bảng lương 12 tháng','Căn cước','Cư trú CT07','Kết hôn / độc thân','Giấy của vợ / chồng'];
+const DA=['Tràng Cát','Phố Hiến'],VAI='nv',API='https://script.google.com/macros/s/AKfycbw8jxHJbudc0EkycT1o4mmNEiyY3-cQsCQCMhN8n0__odwSPuMXHDmw7LLaQOwUJsmt/exec';
+let TEN=[],TOI='';try{TOI=localStorage.getItem('bc-ten')||''}catch{}
+const ngay=k=>{const d=new Date();d.setDate(d.getDate()-k);return d.getDate()+'/'+(d.getMonth()+1)};
+const gio=()=>new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+let K=[],gui={},cuoi='';
+const KEY=location.hash.slice(1);
+function nhan(d){if(!d.ok)throw Error(d.loi);const c=JSON.stringify(d);if(c===cuoi)return false;cuoi=c;
+ K=d.k.map(k=>({...k,nhan:k.ngay===d.ngay?0:1,sua:-k.sua}));TEN=d.n.map(x=>x.ten).sort((a,b)=>a.localeCompare(b,'vi'));gui={};d.n.forEach(x=>{if(x.gui.startsWith(d.ngay))gui[x.ten]=x.gui.slice(11)});if(VAI==='nv'&&TEN[0])TOI=TEN[0];return true}
+const tai=async()=>nhan(await(await fetch(API+(VAI==='sep'?'?v=sep&key='+encodeURIComponent(KEY):'?t='+encodeURIComponent(TOI))+'&_='+Date.now())).json());
+const day=async o=>nhan(await(await fetch(API,{method:'POST',body:JSON.stringify({t:TOI,...o})})).json());
+const LM='Mạng lỗi, chưa lưu được. Bấm lại giúp em.';
+let vai=VAI,S={m:'tai'},B={m:'tai'},dangBan=false,tim='',bao='';
+const dem=ds=>({moi:ds.filter(k=>!k.nhan).length,tong:ds.length,theo:ds.filter(k=>k.ch<6).length,c:NG.map((_,i)=>ds.filter(k=>k.ch===i).length)});
+const cua=n=>K.filter(k=>k.nv===n);
+const trung=()=>{const o={};K.filter(k=>k.can&&k.ch<7).forEach(k=>(o[k.can.toUpperCase()]??=[]).push(k));return Object.entries(o).filter(x=>x[1].length>1)};
+const ct=k=>[k.g.length?(k.ch===1?'Đang kê khai: ':'Còn thiếu: ')+k.g.join(', '):'',k.ch>2&&k.ch<7?'Căn: '+(k.can||'chưa có mã'):''].filter(Boolean);
+const the=(k,sep)=>`<${sep?'div':'button'} class="kh" data-a="sua" data-i="${k.id}"><b>${E(k.ten)}</b> …${E(k.so)}<br><i class="tg" style="font-style:normal">${CH[k.ch][0]}</i> ${k.nhan?'':'<i class="tg n" style="font-style:normal">Mới hôm nay</i>'}${ct(k).map(x=>`<span>${E(x)}</span>`).join('')}<span>${DA[k.da]}${sep?', '+E(k.nv)+' phụ trách':''}</span></${sep?'div':'button'}>`;
+const dsToi=()=>{const t=tim.toLowerCase(),d=cua(TOI).filter(k=>(k.ten+k.so).toLowerCase().includes(t)).sort((a,b)=>(a.ch===7)-(b.ch===7)||a.sua-b.sua||b.id-a.id);return d.map(k=>the(k)).join('')||(tim?'<p>Không thấy khách nào.</p>':'<p>Chưa có khách. Bấm nút xanh ở trên để thêm khách đầu tiên.</p>')};
+const tin=(ds,dau)=>{const d=dem(ds),l=(i,t)=>{const x=ds.filter(k=>k.ch===i);return `${t}: ${d.c[i]}`+x.map(k=>`\n   • ${k.ten} …${k.so}${ct(k).length?' ('+ct(k).join('; ')+')':''}`).join('')};
+return `${dau}\n\n- Khách mới tiếp cận hôm nay: ${d.moi}\n- Khách tư vấn luỹ tiến: ${d.tong} (còn đang theo: ${d.theo})\n- `+[l(1,'Đang hỗ trợ kê khai'),l(2,'Hồ sơ 50 – 70%'),l(3,'Hồ sơ 90%'),l(4,'Hồ sơ đủ 100%'),l(5,'Đã duyệt, up agent'),l(6,'Đã ký HĐMB')].join('\n- ')};
+const cps=(a,ds,on)=>`<div class="cp">${ds.map((x,i)=>`<button data-a="${a}" data-i="${i}" aria-pressed="${on(x,i)}">${x}</button>`).join('')}</div>`;
+const loi=s=>s?`<div class="er" role="alert">${s}</div>`:'';
+function veNV(){
+ const d=dem(cua(TOI)),g=gui[TOI];let h;
+ if(S.m==='tai')h=`<div class="hd"><h1>Báo cáo khách hằng ngày</h1></div><div class="bd">${S.l?loi(S.l)+'<button class="big" data-a="lai">Tải lại</button>':'Đang mở sổ khách...'}</div>`;
+ if(S.m==='vao')h=`<div class="hd"><h1>Báo cáo khách hằng ngày</h1><p>Nhập tên một lần, lần sau vào thẳng</p></div><div class="bd"><label>Họ và tên của bạn<input id="f-toi" data-f="toi" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn Minh" value="${E(S.k.toi)}"></label>${loi(S.l)}<button class="big" data-a="vao">Vào sổ khách</button></div>`;
+ if(S.m==='nha')h=`<div class="hd"><h1>Chào ${E(TOI)}</h1><p>Hôm nay ${ngay(0)}: ${d.moi} khách mới, đang theo ${d.theo} khách</p><button class="bk" data-a="doiten" style="text-decoration:underline">Không phải bạn? Đổi tên</button></div><div class="bd">${bao?`<div class="ok" role="status">${E(bao)}</div>`:''}<button class="big" data-a="them">+ Thêm khách mới</button><h2>Khách của tôi</h2><div>Khách nào có thay đổi thì bấm vào tên khách.</div><input id="tim" aria-label="Tìm khách" placeholder="Tìm tên hoặc 3 số cuối" value="${E(tim)}"><div class="ls" id="dstoi">${dsToi()}</div></div><div class="ft">${g?`<div style="margin-bottom:8px"><b>Đã gửi báo cáo lúc ${E(g)}</b></div>`:''}<button class="big ${g?'l':'y'}" data-a="xemgui">${g?'Gửi lại':'Gửi báo cáo hôm nay'}</button></div>`;
+ if(S.m==='them')h=`<div class="hd"><button class="bk" data-a="ve">‹ Quay lại</button><h1>Thêm khách mới</h1></div><div class="bd">${bao?`<div class="ok" role="status">${E(bao)}</div>`:''}<label>Tên khách<input id="f-ten" data-f="ten" autocomplete="off" placeholder="Ví dụ: Chị Hoa" value="${E(S.k.ten)}"></label><label>3 số cuối điện thoại<input id="f-so" data-f="so" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="388" value="${E(S.k.so)}"></label><label>Dự án</label>${cps('da',DA,(x,i)=>S.k.da===i)}${loi(S.l)}<button class="big" data-a="luumoi">Lưu</button><button class="big l" data-a="luunua">Lưu và thêm khách nữa</button></div>`;
+ if(S.m==='sua'){const k=S.k,c=k.ch;h=`<div class="hd"><button class="bk" data-a="ve">‹ Quay lại</button><h1>${E(k.ten)} …${E(k.so)}</h1><p>${DA[k.da]}</p></div><div class="bd"><h2>Khách đang đến đâu?</h2><div class="op">${CH.map((x,i)=>`<button data-a="ch" data-i="${i}" aria-pressed="${c===i}">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>${c>0&&c<4?`<h2 id="tiep">${c===1?'Đang hướng dẫn kê khai mẫu gì?':'Còn thiếu giấy gì?'}</h2><div>${c===3?'Chọn 1 tờ.':'Bấm chọn, được nhiều tờ.'}</div>${cps('g',G,x=>k.g.includes(x))}`:''}${c>2&&c<7?`<label ${c>3?'id="tiep"':''}>Mã căn<input id="f-can" data-f="can" autocomplete="off" placeholder="${c<5?'Chưa có thì để trống':'Nhập mã căn'}" value="${E(k.can)}"></label>`:''}</div><div class="ft">${loi(S.l)}<button class="big" data-a="luusua">Lưu</button></div>`}
+ if(S.m==='gui')h=`<div class="hd"><button class="bk" data-a="ve">‹ Quay lại</button><h1>Xem lại rồi gửi</h1><p>Máy tự đếm, không phải gõ số</p></div><div class="bd"><pre class="tx">${E(tin(cua(TOI),`${TOI}, ngày ${ngay(0)}`))}</pre></div><div class="ft">${loi(S.l)}<button class="big y" data-a="gui">Đúng rồi, gửi</button></div>`;
+ $('nv').innerHTML=h}
+function veSep(){
+ const d=dem(K),thieu=TEN.filter(t=>!gui[t]);let h;
+ const R=[['moi','Khách mới tiếp cận hôm nay',d.moi],['tong','Khách tư vấn luỹ tiến',d.tong,`Còn đang theo: ${d.theo}`],[1,'Đang hỗ trợ kê khai',d.c[1]],[2,'Hồ sơ 50 – 70%',d.c[2]],[3,'Hồ sơ 90%',d.c[3]],[4,'Hồ sơ đủ 100%',d.c[4]],[5,'Đã duyệt, up agent',d.c[5]],[6,'Đã ký HĐMB',d.c[6]]];
+ if(B.m==='tai')h=`<div class="hd"><h1>Báo cáo cả phòng</h1></div><div class="bd">${B.l?loi(B.l)+'<button class="big" data-a="lai">Tải lại</button>':'Đang lấy số...'}</div>`;
+ if(B.m==='nha')h=`<div class="hd"><h1>Báo cáo cả phòng</h1><p>Hôm nay ${ngay(0)}, đã gửi ${TEN.length-thieu.length}/${TEN.length} người</p></div><div class="bd">${thieu.length?`<div class="wait"><b>Chưa gửi báo cáo</b><p>${E(thieu.join(', '))}</p><button class="big l" data-a="nhac">Lấy tin nhắc để dán Zalo</button></div>`:`<div class="ok"><b>${TEN.length?'Cả phòng đã gửi đủ':'Chưa có ai vào. Gửi link nhân viên vào nhóm để mọi người thử.'}</b></div>`}${trung().map(([m,x])=>`<div class="er">Trùng căn ${E(m)}: ${x.map(k=>E(k.nv)+' ('+E(k.ten)+')').join(' và ')}</div>`).join('')}<div><h2>Số hôm nay</h2><div>Bấm vào từng dòng để xem là khách nào.</div>${R.map(r=>`<button class="rw" data-a="dong" data-i="${r[0]}"><span>${r[1]}${r[3]?`<small>${r[3]}</small>`:''}</span><b>${r[2]}</b><span>›</span></button>`).join('')}</div><button class="big" data-a="tong">Lấy báo cáo gửi cấp trên</button><h2>Từng người</h2><div class="scroll"><table><thead><tr><th>Tên</th><th>Mới</th><th>Luỹ tiến</th>${NG.slice(1).map(x=>`<th>${x}</th>`).join('')}<th>Gửi lúc</th></tr></thead><tbody>${TEN.map(t=>{const e=dem(cua(t));return `<tr><td><button data-a="nguoi" data-i="${E(t)}">${E(t)}</button></td><td>${e.moi}</td><td>${e.tong}</td>${e.c.slice(1).map(x=>`<td>${x}</td>`).join('')}<td>${E(gui[t]||'chưa')}</td></tr>`}).join('')}<tr class="t"><td>Cả phòng</td><td>${d.moi}</td><td>${d.tong}</td>${d.c.slice(1).map(x=>`<td>${x}</td>`).join('')}<td></td></tr></tbody></table></div></div>`;
+ if(B.m==='ds'){const ds=B.nv?cua(B.nv):B.k==='moi'?K.filter(k=>!k.nhan):B.k==='tong'?K:K.filter(k=>k.ch===+B.k);h=`<div class="hd"><button class="bk" data-a="bve">‹ Quay lại</button><h1>${B.nv?'Khách của '+E(B.nv):R.find(r=>String(r[0])===B.k)[1]}: ${ds.length}</h1></div><div class="bd"><div class="ls">${ds.map(k=>the(k,1)).join('')||'Chưa có khách nào.'}</div></div>`}
+ if(B.m==='chu')h=`<div class="hd"><button class="bk" data-a="bve">‹ Quay lại</button><h1>${B.t}</h1></div><div class="bd"><button class="big" data-a="chep">${B.c||'Chép tin này'}</button><pre class="tx" id="chu">${E(B.x)}</pre></div>`;
+ $('sep').innerHTML=h}
+function ve(){$('two').dataset.v=VAI;VAI==='nv'?veNV():veSep()}
+const len=id=>{const e=$(id);if(e.getBoundingClientRect().top<0)e.scrollIntoView()};
+async function luuMoi(nua){const k=S.k;k.ten=k.ten.trim();S.l=!k.ten?'Chưa nhập tên khách.':!/^\d{3}$/.test(k.so)?'Nhập đủ 3 số cuối điện thoại.':k.da<0?'Chưa chọn dự án.':'';
+ if(S.l)return;k.id??=Date.now().toString(36)+Math.random().toString(36).slice(2,10);try{await day({v:'luu',k:{...k,ch:0,g:[],can:''}})}catch{S.l=LM;return}bao=`Đã lưu ${k.ten} …${k.so}`;S=nua?{m:'them',k:{ten:'',so:'',da:k.da}}:{m:'nha'}}
+const A={
+lai:()=>mo(),doiten:()=>{S={m:'vao',k:{toi:''}}},
+vao:async()=>{const t=S.k.toi.replace(/\s+/g,' ').trim();if(t.length<2){S.l='Chưa nhập tên.';return}TOI=t;try{await day({v:'vao'})}catch{S.l='Mạng lỗi. Bấm lại giúp em.';return}try{localStorage.setItem('bc-ten',TOI)}catch{}bao='';S={m:'nha'}},
+ve:()=>{S={m:'nha'};bao=''},them:()=>{S={m:'them',k:{ten:'',so:'',da:-1}};bao='';tim=''},
+da:b=>{S.k.da=+b.dataset.i},luumoi:()=>luuMoi(0),luunua:()=>luuMoi(1),
+sua:b=>{const k=K.find(x=>x.id===b.dataset.i);S={m:'sua',k:{...k,g:[...k.g]}};bao=''},
+ch:b=>{const c=+b.dataset.i;if(c===1||S.k.ch===1||c===3&&S.k.g.length>1)if(c!==S.k.ch)S.k.g=[];S.k.ch=c;S.l='';S.cuon=1},
+g:b=>{const x=G[b.dataset.i],g=S.k.g;S.k.g=g.includes(x)?g.filter(y=>y!==x):S.k.ch===3?[x]:[...g,x];S.l=''},
+luusua:async()=>{const k=S.k,c=k.ch;k.can=k.can.trim().toUpperCase();S.l=c>0&&c<4&&!k.g.length?(c===1?'Chọn mẫu đang kê khai.':'Chọn giấy còn thiếu.'):(c===5||c===6)&&!k.can?'Nhập mã căn.':'';if(S.l)return;if(c===0||c>3)k.g=[];if(c<3)k.can='';try{await day({v:'luu',k})}catch{S.l=LM;return}bao=`Đã lưu ${k.ten}: ${CH[c][0]}`;S={m:'nha'}},
+xemgui:()=>{S={m:'gui'}},gui:async()=>{try{await day({v:'gui'})}catch{S.l='Mạng lỗi, chưa gửi được. Bấm lại giúp em.';return}bao='Đã gửi báo cáo cho trưởng phòng.';S={m:'nha'}},
+bve:()=>{B={m:'nha'}},dong:b=>{B={m:'ds',k:b.dataset.i}},nguoi:b=>{B={m:'ds',nv:b.dataset.i}},
+nhac:()=>{B={m:'chu',t:'Tin nhắc cả nhóm',x:`Các bạn chưa gửi báo cáo ngày ${ngay(0)}: ${TEN.filter(t=>!gui[t]).join(', ')}. Vào link của mình bấm "Gửi báo cáo hôm nay" giúp chị nhé.`}},
+tong:()=>{B={m:'chu',t:'Báo cáo gửi cấp trên',x:tin(K,`Báo cáo phòng, ngày ${ngay(0)}`)}}};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='DIV'||dangBan)return;
+ const a=b.dataset.a,p=b.closest('.app')?.id;
+ if(a==='chep'){try{await navigator.clipboard.writeText(B.x);B.c='Đã chép, mở Zalo dán vào'}catch{B.c='Giữ tay vào chữ bên dưới để chép'}veSep();return}
+ const m=S.m+B.m;const r=A[a](b);if(r?.then){dangBan=true;document.body.classList.add('ban');if(b.tagName==='BUTTON')b.textContent='Đang gửi, chờ chút...';try{await r}finally{dangBan=false;document.body.classList.remove('ban')}}ve();if(p&&m!==S.m+B.m)len(p);
+ if(S.cuon){S.cuon=0;$('tiep')?.scrollIntoView({block:'center'})}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='tim'){tim=t.value;$('dstoi').innerHTML=dsToi()}else if(t.dataset.f){if(t.dataset.f==='so')t.value=t.value.replace(/\D/g,'');S.k[t.dataset.f]=t.value}});
+async function mo(){if(VAI==='nv'&&!TOI){S={m:'vao',k:{toi:''}};ve();return}S={m:'tai'};B={m:'tai'};ve();
+ try{await tai();if(VAI==='nv'&&!TEN.length)S={m:'vao',k:{toi:TOI}};else{S={m:'nha'};B={m:'nha'}}}catch(e){S.l=B.l=e.message==='khoa'?'Link thiếu mã. Mở lại đúng link được gửi.':'Chưa tải được. Kiểm tra mạng rồi bấm Tải lại.'}ve()}
+const lam=async()=>{if(document.hidden||dangBan||(VAI==='nv'?S.m!=='nha'||document.activeElement?.id==='tim':B.m!=='nha'))return;try{if(await tai()&&!dangBan&&(VAI==='nv'?S.m:B.m)==='nha')ve()}catch{}};
+document.addEventListener('visibilitychange',lam);if(VAI==='sep')setInterval(lam,20000);
+mo();
+}</script></body></html>
