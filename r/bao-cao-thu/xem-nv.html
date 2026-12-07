@@ -125,20 +125,20 @@ const tinSep=()=>{const r=dong('',K);return`Báo cáo phòng, ngày ${ngan(NAY)}
 const tinCu=n=>{const r=cong(LS[n]);return`Báo cáo phòng, ngày ${ngan(n)}\n\n${dauTin(r).replace('hôm nay','trong ngày')}`+[1,2,3,4,5,6].map(i=>`\n- ${TM[i]}: ${r[3][i]}`).join('')};
 
 // ---- vẽ
-const loi=s=>s?`<div class="er" role="alert">${E(s)}</div>`:'',baoH=()=>bao?`<div class="ok" role="status">${E(bao)}</div>`:'';
+const loi=s=>s?`<div class="er" id="loi" role="alert">${E(s)}</div>`:'',baoH=()=>bao?`<div class="ok" role="status">${E(bao)}</div>`:'';
 const cps=(a,ds,on)=>`<div class="cp">${ds.map((x,i)=>`<button data-a="${a}" data-i="${i}" aria-pressed="${on(x,i)}">${E(x)}</button>`).join('')}</div>`;
 const dau=(t,p,ve='ve')=>`<div class="hd">${ve?`<button class="bk" data-a="${ve}">‹ Quay lại</button>`:''}<h1>${E(t)}</h1>${p?`<p>${E(p)}</p>`:''}</div>`;
 const the=k=>{const s=VAI==='sep',t=s?'div':'button';return`<${t} class="kh"${s?'':` data-a="sua" data-i="${k.id}"`}><b>${E(k.ten)}</b> …${E(k.so)}<br><i class="tg" style="font-style:normal">${CH[k.ch][0]}</i> ${moi(k)?'<i class="tg n" style="font-style:normal">Mới hôm nay</i>':''}${ct(k).map(x=>`<span>${E(x)}</span>`).join('')}<span>${DA[k.da]}${s?', '+E(k.nv)+' phụ trách':''}</span>${s?'':'<span class="cn">Cập nhật khách này</span>'}</${t}>`};
-const dsToi=()=>{const t=bd(tim.trim());return cua(TOI).filter(k=>bd(k.ten+' '+k.so).includes(t)).sort((a,b)=>(a.ch>5)-(b.ch>5)||b.sua-a.sua).map(the).join('')||(tim?'<p>Không thấy khách nào.</p>':'<p>Chưa có khách. Bấm nút xanh ở trên để thêm khách đầu tiên.</p>')};
+const dsToi=()=>{const t=bd(tim.trim());return cua(TOI).filter(k=>bd(k.ten+' '+k.so).includes(t)).sort((a,b)=>(a.ch>5)-(b.ch>5)||b.sua-a.sua).map(the).join('')||(tim?'<p>Không thấy khách nào.</p>':'<p>Sổ chưa có khách nào. Bấm nút xanh “Thêm khách” ở trên, nhập xong nhớ bấm Lưu.</p>')};
 const oTen=(k,p)=>`<label>Tên khách<input id="${p}-ten" data-f="ten" maxlength="40" autocomplete="off" placeholder="Ví dụ: Chị Hoa" value="${E(k.ten)}"></label><label>3 số cuối điện thoại<input id="${p}-so" data-f="so" inputmode="numeric" maxlength="16" autocomplete="off" placeholder="388" value="${E(k.so)}"></label><label>Dự án</label>${cps('da',DA,(x,i)=>k.da===i)}<label>Khách này là</label>${cps('cu',CU,(x,i)=>k.cu===i)}`;
 const bang=(rs,bam)=>{const c=cong(rs),o=r=>`<td>${r[1]}</td><td>${r[2]}</td>${r[3].slice(1,7).map(x=>`<td>${x}</td>`).join('')}`;return`<div class="scroll"><table><thead><tr><th>Tên</th><th>Mới</th><th>Luỹ tiến</th>${NG.map(x=>`<th>${x}</th>`).join('')}<th>Gửi lúc</th></tr></thead><tbody>${rs.map(r=>`<tr><td>${bam?`<button data-a="nguoi" data-i="${E(r[0])}">${E(r[0])}</button>`:E(r[0])}</td>${o(r)}<td>${E(r[4]||'chưa')}</td></tr>`).join('')}<tr class="t"><td>Cả phòng</td>${o(c)}<td></td></tr></tbody></table></div>`};
 const M={
 tai:()=>dau(VAI==='sep'?'Báo cáo cả phòng':'Báo cáo khách hằng ngày','',0)+`<div class="bd">${S.l?loi(S.l)+'<button class="big" data-a="lai">Tải lại</button>':'Đang mở, chờ chút...'}</div>`,
 vao:()=>dau('Báo cáo khách hằng ngày','Nhập tên một lần, lần sau vào thẳng',0)+`<div class="bd"><label>Họ và tên đầy đủ của bạn<input id="f-toi" data-f="toi" maxlength="40" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn Minh" value="${E(S.k.toi)}"></label>${loi(S.l)}<button class="big" data-a="vao">Vào sổ khách</button></div>`,
-nha(){const r=dong('',cua(TOI)),g=N[0]?.gui;return`<div class="hd"><h1>Chào ${E(TOI)}</h1><p>Hôm nay ${ngan(NAY)}: ${r[1]} khách mới, đang theo ${theo(r)} khách</p>${API?'<button class="bk" data-a="doiten" style="text-decoration:underline">Không phải bạn? Đổi tên</button>':''}</div><div class="bd">${baoH()}<button class="big" data-a="them">+ Thêm khách</button><h2>Khách của tôi</h2><div>Khách nộp thêm giấy, đổi mã căn hay ký hợp đồng thì bấm “Cập nhật khách này”.</div><input id="tim" aria-label="Tìm khách" placeholder="Tìm tên hoặc 3 số cuối" value="${E(tim)}"><div class="ls" id="dstoi">${dsToi()}</div></div><div class="ft">${g?`<div style="margin-bottom:8px"><b>Đã gửi báo cáo lúc ${E(g)}</b></div>`:''}<button class="big ${g?'l':'y'}" data-a="xemgui">${g?'Gửi lại':'Gửi báo cáo hôm nay'}</button></div>`},
+nha(){const r=dong('',cua(TOI)),g=N[0]?.gui;return`<div class="hd"><h1>Chào ${E(TOI)}</h1><p>Hôm nay ${ngan(NAY)}: ${r[1]} khách mới, đang theo ${theo(r)} khách</p>${API?'<button class="bk" data-a="doiten" style="text-decoration:underline">Không phải bạn? Đổi tên</button>':''}</div><div class="bd">${baoH()}<button class="big" data-a="them">+ Thêm khách</button><h2>Khách của tôi: ${r[2]}</h2>${r[2]?'<div>Muốn xem hay sửa khách nào thì bấm vào khách đó.</div>':''}${r[2]>5||tim?`<label>Tìm khách đã lưu<input id="tim" placeholder="Tên hoặc 3 số cuối" value="${E(tim)}"></label>`:''}<div class="ls" id="dstoi">${dsToi()}</div></div><div class="ft">${g?`<div style="margin-bottom:8px"><b>Đã gửi báo cáo lúc ${E(g)}</b></div>`:''}<button class="big ${g?'l':'y'}" data-a="xemgui">${g?'Xem lại báo cáo, gửi lại':'Gửi báo cáo hôm nay'}</button></div>`},
 them:()=>dau('Thêm khách')+`<div class="bd">${baoH()}${oTen(S.k,'f')}${loi(S.l)}<button class="big" data-a="luumoi">Lưu</button><button class="big l" data-a="luunua">Lưu và thêm khách nữa</button></div>`,
 sua(){const k=S.k,c=k.ch;return dau(`${k.ten} …${k.so}`,DA[k.da])+`<div class="bd">${baoH()}<h2>Khách đang đến đâu?</h2><div class="op">${CH.map((x,i)=>`<button data-a="ch" data-i="${i}" aria-pressed="${c===i}">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>${c>0&&c<4?`<h2 id="tiep">${c===1?'Đang hướng dẫn kê khai mẫu gì?':'Còn thiếu giấy gì?'}</h2><div>${c===3?'Chọn 1 tờ.':'Bấm chọn, được nhiều tờ.'}</div>${cps('g',G,x=>k.g.includes(x))}${k.g.includes(KH)?`<label id="khac">Giấy khác là giấy gì?<input id="f-khac" data-f="khac" maxlength="40" autocomplete="off" value="${E(k.khac)}"></label>`:''}`:''}${c>2&&c<7?`<label ${c>3?'id="tiep"':''}>Mã căn<input id="f-can" data-f="can" maxlength="20" autocomplete="off" placeholder="${c<5?'Chưa có thì để trống':'Nhập mã căn'}" value="${E(k.can)}"></label>`:''}${S.sp?`<h2 id="suaten">Sửa thông tin khách</h2>${oTen(k,'s')}${S.xoa?`<div class="er" id="hoixoa">Xoá hẳn ${E(k.ten)} khỏi sổ? Chỉ xoá khi nhập nhầm. Khách không mua nữa thì chọn “Khách dừng”.</div><button class="big l" data-a="xoathat">Đúng, xoá khách này</button>`:'<button class="xoa" data-a="hoixoa">Nhập nhầm, xoá khách này</button>'}`:'<button class="big l" data-a="suaten">Sửa tên, số điện thoại, hoặc xoá</button>'}</div><div class="ft">${loi(S.l)}<button class="big" data-a="luusua">Lưu</button></div>`},
-gui:()=>dau('Xem lại rồi gửi','Máy tự đếm, không phải gõ số')+`<div class="bd"><pre class="tx">${E(tinNV())}</pre></div><div class="ft">${loi(S.l)}<button class="big y" data-a="gui">Đúng rồi, gửi</button></div>`,
+gui:()=>dau('Xem lại rồi gửi','Máy tự đếm, không phải gõ số')+`<div class="bd">${cua(TOI).length?'':loi('Sổ của bạn chưa có khách nào. Nếu có khách thì bấm Quay lại để thêm trước khi gửi.')}<pre class="tx">${E(tinNV())}</pre></div><div class="ft">${loi(S.l)}<button class="big y" data-a="gui">Đúng rồi, gửi</button></div>`,
 // trưởng phòng
 sep(){const rs=N.map(n=>dong(n.ten,cua(n.ten),n.gui)),r=cong(rs),th=N.filter(n=>!n.gui),c=trungCan(),t=trungKH(),cu=Object.keys(LS).sort().reverse();
  const R=[['moi','Khách mới tiếp cận hôm nay',r[1]],['tong','Khách tư vấn luỹ tiến',r[2],`Còn đang theo: ${theo(r)}`],...TM.map((x,i)=>[i,x,r[3][i]]).slice(1)];
@@ -166,7 +166,7 @@ async function luuMoi(nua){
  else if(k.cu){moSua(K.find(x=>x.id===k.id));bao+='. Chọn tiếp khách đang đến đâu.'}
  else S={m:'nha'}}
 const A={
-lai:()=>mo(),ve:()=>{S={m:NHA};bao=''},doiten:()=>{S={m:'vao',k:{toi:''}}},
+lai:()=>mo(),ve:()=>{if(S.d&&(S.m==='them'||S.m==='sua')){S.d=0;S.l='Chưa lưu. Bấm Lưu để giữ, hoặc bấm Quay lại lần nữa để bỏ.';S.cuon='loi';return}S={m:NHA};bao=''},doiten:()=>{S={m:'vao',k:{toi:''}}},
 vao:async()=>{const t=S.k.toi.replace(/\s+/g,' ').trim();if(!t.includes(' ')){S.l='Nhập cả họ và tên, vì phòng có thể có người trùng tên.';return}const cu=TOI;TOI=t;if(!await luu({v:'vao'})){TOI=cu;return}try{localStorage.setItem('bc-ten',TOI)}catch{}bao='';tim='';S={m:'nha'}},
 them:()=>{S={m:'them',k:{ten:'',so:'',da:-1,cu:-1}};bao=''},
 da:b=>{S.k.da=+b.dataset.i;S.l=''},cu:b=>{if(VAI==='sep')S={m:'cu',n:b.dataset.i};else{S.k.cu=+b.dataset.i;S.l=''}},luumoi:()=>luuMoi(0),luunua:()=>luuMoi(1),
@@ -178,7 +178,7 @@ xoathat:async()=>{const k=S.k;if(await luu({v:'xoa',k:{id:k.id}})){bao=`Đã xo�
 luusua:async()=>{const k=S.k,c=k.ch;k.can=k.can.trim().toUpperCase();k.khac=k.khac.trim();
  S.l=soat(k)||(c>0&&c<4&&!k.g.length?(c===1?'Chọn mẫu đang kê khai.':'Chọn giấy còn thiếu.'):c>0&&c<4&&k.g.includes(KH)&&!k.khac?'Ghi rõ giấy khác là giấy gì.':(c===5||c===6)&&!k.can?'Nhập mã căn.':'');if(S.l)return;
  if(await luu({v:'luu',k:{...k,g:c>0&&c<4?k.g.map(x=>x===KH?'Khác: '+k.khac:x):[],can:c<3?'':k.can}})){bao=`Đã lưu ${k.ten}: ${CH[c][0]}`;S={m:'nha'}}},
-xemgui:()=>{S={m:'gui'}},gui:async()=>{if(await luu({v:'gui'})){bao='Đã gửi báo cáo cho trưởng phòng.';S={m:'nha'}}},
+xemgui:()=>{S={m:'gui'}},gui:async()=>{if(await luu({v:'gui'})){bao='Đã gửi báo cáo cho trưởng phòng.'+(cua(TOI).length?' Khách có gì thay đổi thì bấm vào khách đó để sửa, trưởng phòng thấy ngay.':'');S={m:'nha'}}},
 dong:b=>{S={m:'ds',k:b.dataset.i}},nguoi:b=>{S={m:'ds',nv:b.dataset.i}},
 bo:()=>{S={m:'bo',nv:S.nv}},den:b=>{S.den=b.textContent;S.l=''},
 bothat:async()=>{const n=cua(S.nv).length;if(n&&!S.den){S.l='Chọn người nhận khách.';return}const{nv,den}=S;if(await luu({v:'bo',tu:nv,den})){bao=`Đã bỏ tên ${nv}${n?`, ${n} khách sang ${den}`:''}.`;S={m:'sep'}}},
@@ -187,11 +187,11 @@ nhac:()=>{S={m:'chu',t:'Tin nhắc cả nhóm',x:`Các bạn chưa gửi báo c�
 tong:()=>{S={m:'chu',t:'Báo cáo gửi cấp trên',x:tinSep()}},
 chep:async()=>{try{await navigator.clipboard.writeText(S.x);S.c='Đã chép, mở Zalo dán vào'}catch{S.c='Giữ tay vào chữ bên dưới để chép'}}};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||ban)return;
- const m=S.m,a=b.dataset.a,r=A[a](b);
+ const m=S.m,a=b.dataset.a;if(/^(da|cu|ch|g)$/.test(a))S.d=1;const r=A[a](b);
  if(r?.then){ban=true;document.body.classList.add('ban');const cu=b.innerHTML;if(/^(luu|gui|vao|xoat|bot)/.test(a))b.textContent='Đang gửi, chờ chút...';try{await r}finally{ban=false;document.body.classList.remove('ban');b.innerHTML=cu}}
  ve();if(m!==S.m)scrollTo(0,0);
  if(S.cuon){const i=S.cuon;S.cuon='';$(i)?.scrollIntoView({block:'center'})}});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='tim'){tim=t.value;$('dstoi').innerHTML=dsToi()}else if(t.dataset.f){if(t.dataset.f==='so')t.value=t.value.replace(/\D/g,'');S.k[t.dataset.f]=t.value}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='tim'){tim=t.value;$('dstoi').innerHTML=dsToi()}else if(t.dataset.f){if(t.dataset.f==='so')t.value=t.value.replace(/\D/g,'');S.k[t.dataset.f]=t.value;S.d=1}});
 async function mo(){
  if(VAI==='nv'&&!TOI){S={m:'vao',k:{toi:''}};ve();return}
  S={m:'tai'};ve();
