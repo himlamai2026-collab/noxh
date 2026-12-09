@@ -51,17 +51,17 @@ const DU_AN = {
     heSoNguon : 'Quyết định 55/2026/QĐ-UBND, hiệu lực 01/8/2026',
 
     /* Cảnh báo riêng của địa bàn — để trống nếu dự án khác không có */
-    luuYNhaO : 'Lưu ý: Hải Dương đã sáp nhập vào Hải Phòng từ 01/7/2025. Nhà ở Chí Linh, Kinh Môn, Bình Giang… nay tính là nhà tại Hải Phòng.',
-    luuYNguon: 'Hải Phòng sáp nhập Hải Dương từ 01/7/2025 — Nghị quyết 202/2025/QH15',
+    luuYNhaO : 'Lưu ý: Nhà ở khu vực Hải Dương cũ (Chí Linh, Kinh Môn, Bình Giang…) có cách xét riêng, anh/chị hỏi bên mình trước khi đi xin giấy.',
+    luuYNguon: 'Hải Phòng sáp nhập Hải Dương từ 01/7/2025 — Nghị quyết 202/2025/QH15 · cách xét nhà ở Hải Dương cũ: hỏi văn phòng bán hàng từng trường hợp (sửa 09/12/2026)',
 
     /* 'dang-mo' = đang có đợt tiếp nhận hồ sơ → giục khách làm giấy cho kịp
        'chua-mo' = chưa công bố đợt nào        → khuyên chuẩn bị, KHÔNG giục xin giấy
-       Giấy xác nhận điều kiện nhà ở chỉ sống 06 tháng, xin sớm quá là phải xin lại. */
+       Giấy xác nhận có thời hạn (06 hay 12 tháng: các nguồn chưa khớp, 09/12/2026 bỏ con số khỏi trang). */
     giaiDoan : 'dang-mo',
     /* Nguồn + ngày soát của DÒNG TRẠNG THÁI trên. Bắt buộc có, vì
        "đang nhận hồ sơ" mà không nói ngày soát thì vài tuần nữa
        thành câu nói sai với khách. */
-    dotNguon : 'Sở Xây dựng Hải Phòng đăng 21/08/2026 · chưa công bố ngày đóng đợt',
+    dotNguon : 'Sở Xây dựng Hải Phòng · đợt 4 nhận hồ sơ 21/12/2026 đến hết 20/01/2027, không tính thứ Bảy, Chủ nhật, ngày lễ (văn bản chủ đầu tư 20/11/2026, Sở đăng 30/11/2026)',
 
     laiDuAn  : 5.9,                        // gói lãi suất riêng của dự án, null nếu chưa có
     vanPhong : 'Vincom Plaza Ngô Quyền',
@@ -159,7 +159,7 @@ const BAI_VIET = [
 
   { url  : '/bai-viet/da-co-nha-o-que-mua-nha-o-xa-hoi-hai-phong.html',
     tieuDe: 'Đã có nhà ở quê, mua nhà ở xã hội Hải Phòng được không?',
-    tomTat: 'Được — luật xét theo tỉnh, thành phố nơi có dự án. Nhưng nhà ở Hải Dương cũ nay tính là nhà tại Hải Phòng.',
+    tomTat: 'Được — luật xét theo tỉnh, thành phố nơi có dự án. Riêng nhà ở Hải Dương cũ có cách xét riêng, nên hỏi trước khi làm giấy.',
     ngay  : '2026-08-21', duAn: 'trang-cat' },
 
   { url  : '/bai-viet/vay-goi-duoi-35-tuoi-han-31-12-2026.html',

@@ -108,7 +108,7 @@ const STEPS = [
 {
   key:'giay', type:'choice',
   q:'Anh/chị đã có Giấy xác nhận về điều kiện nhà ở chưa?',
-  hint:'Là giấy do cơ quan có thẩm quyền cấp, xác nhận anh/chị chưa có nhà. Giấy này có giá trị 06 tháng.',
+  hint:'Là giấy do cơ quan có thẩm quyền cấp, xác nhận anh/chị chưa có nhà. Giấy có thời hạn sử dụng, ghi trên giấy hoặc hỏi nơi cấp.',
   opts:[
     {v:'moi',  t:'Đã có, cấp trong vòng 6 tháng trở lại', s:'Rất tốt — hồ sơ có thể nộp được ngay'},
     {v:'cu',   t:'Đã có nhưng cấp lâu hơn 6 tháng',       s:'Cần xin lại giấy mới'},
@@ -278,8 +278,8 @@ function chamDieuKien(){
   if(S.giay==='moi'){
     r.push({i:'⭐',t:'<b>Giấy xác nhận điều kiện nhà ở:</b> đã có, còn hạn',
       s:DANG_MO
-          ? 'Đây là lợi thế lớn. Giấy có giá trị 06 tháng, hồ sơ của anh/chị có thể nộp được ngay trong đợt này.'
-          : 'Giấy có giá trị 06 tháng. Dự án này chưa mở đợt nhận hồ sơ, nên anh/chị nhớ canh ngày hết hạn — tới đợt mà giấy đã quá 06 tháng thì phải xin lại.'});
+          ? 'Đây là lợi thế lớn. Giấy còn hạn thì hồ sơ của anh/chị có thể nộp được ngay trong đợt này.'
+          : 'Giấy có thời hạn sử dụng. Dự án này chưa mở đợt nhận hồ sơ, nên anh/chị nhớ canh ngày hết hạn — tới đợt mà giấy đã hết hạn thì phải xin lại.'});
   } else if(S.giay==='cu'){
     r.push({i:'⚠️',t:'<b>Giấy xác nhận điều kiện nhà ở:</b> đã quá 6 tháng',
       s:'Cần xin lại giấy mới. Thủ tục nhanh hơn lần đầu vì anh/chị đã biết đường đi.'});
@@ -362,14 +362,14 @@ function renderKetQua(){
     html += `<h3 class="sec">Giấy tờ cần chuẩn bị</h3><div class="card"><ul class="checks">
       <li><span class="ic">1</span><span><b>Đơn đăng ký mua nhà ở xã hội</b><span class="sub">Theo mẫu của chủ đầu tư</span></span></li>
       <li><span class="ic">2</span><span><b>Giấy tờ tuỳ thân</b><span class="sub">Căn cước công dân, giấy đăng ký kết hôn hoặc giấy xác nhận độc thân</span></span></li>
-      <li><span class="ic">3</span><span><b>Giấy xác nhận về điều kiện nhà ở</b><span class="sub">Giấy này có giá trị 06 tháng${S.giay==='moi'?' — anh/chị đã có, còn hạn':''}</span></span></li>
+      <li><span class="ic">3</span><span><b>Giấy xác nhận về điều kiện nhà ở</b><span class="sub">Giấy có thời hạn sử dụng${S.giay==='moi'?' — anh/chị đã có, còn hạn':''}</span></span></li>
       <li><span class="ic">4</span><span><b>Giấy xác nhận về thu nhập</b><span class="sub">Công an cấp xã xác nhận theo quy định mới. Cơ chế hiện nay là kê khai, cam kết và hậu kiểm</span></span></li>
       <li><span class="ic">5</span><span><b>Giấy tờ chứng minh thuộc nhóm đối tượng</b><span class="sub">Hợp đồng lao động, quyết định tuyển dụng, giấy xác nhận hộ nghèo… tuỳ nhóm</span></span></li>
       </ul>
       <div class="note"><b>Ba điều nên biết trước khi bắt tay làm:</b><br>
       ${DANG_MO
-        ? '· Giấy xác nhận điều kiện nhà ở <b>có giá trị 06 tháng</b> — làm sớm không sợ hết hạn, nhưng làm muộn thì không kịp đợt.'
-        : '· Giấy xác nhận điều kiện nhà ở <b>chỉ có giá trị 06 tháng</b> — dự án chưa mở đợt nhận hồ sơ, xin bây giờ là tới đợt lại hết hạn. Cứ tìm hiểu trước cho rõ, có lịch đợt rồi hãy đi xin.'}<br>
+        ? '· Giấy xác nhận điều kiện nhà ở <b>có thời hạn sử dụng</b> — đợt đang mở thì làm ngay, làm muộn là không kịp đợt.'
+        : '· Giấy xác nhận điều kiện nhà ở <b>có thời hạn sử dụng</b> — dự án chưa mở đợt nhận hồ sơ, xin sớm quá thì tới đợt có thể đã hết hạn. Cứ tìm hiểu trước cho rõ, có lịch đợt rồi hãy đi xin.'}<br>
       · Một bộ hồ sơ <b>dùng được cho nhiều dự án</b>, chỉ không nộp cùng lúc vào hai dự án đang mở bán.<br>
       · Hồ sơ bị <b>hậu kiểm bởi Sở Xây dựng</b>. Khai đúng ngay từ đầu — khai sai bị huỷ kết quả kể cả khi đã trúng.</div>
       </div>`;
